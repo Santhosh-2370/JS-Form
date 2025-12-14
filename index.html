@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1</title>
+</head>
+
+<body>
+    <style>
+        .row {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .row input {
+            width: 600px;
+        }
+
+        .row label {
+            color: red;
+            font-weight: bold;
+        }
+
+        .row button {
+            background-color: red;
+            color: white;
+            width: 100px;
+            margin-top: 10px;
+        }
+
+        .row button:hover {
+            background-color: black;
+            color: white;
+        }
+
+        body {
+            background-color: black;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: #f2f2f2; */
+            font-family: Arial, sans-serif;
+        }
+
+        button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .pwd__error {
+            color: red;
+            display: none;
+        }
+
+        .mail__error {
+            color: red;
+            display: none;
+        }
+
+        .name__error {
+            color: red;
+            display: none;
+        }
+        .title{
+            color: white;
+            background-color: green;
+        }
+    </style>
+    
+    <form>
+        <div class="title">
+        <h1>SUBMIT YOUR FORM!!!</h1>
+    </div>
+        <div class="form-box">
+            <div class="row">
+                <label>Name</label>
+                <input id="name" type="text" placeholder="Enter Your name..." required>
+                <small id="nameerror" class="name__error"></small>
+            </div>
+
+            <div class="row">
+                <label>Mail</label>
+                <input id="mail" type="email" placeholder="Enter Your Mail..." required>
+                <small class="mail__error" id="mailerror">Please enter a valid mail address</small>
+            </div>
+
+            <div class="row">
+                <label>Password</label>
+                <input id="password" type="password" placeholder="Enter Your password" required>
+                <small class="pwd__error" id="pwderror">The password must have 6 characters atleast</small>
+            </div>
+            <div class="row">
+                <button id="btn" disabled>Submit</button>
+            </div>
+        </div>
+
+        <script>
+            let name = document.getElementById("name")
+            let mail = document.getElementById("mail")
+            let password = document.getElementById("password")
+            let btn = document.getElementById("btn")
+            /* Button disabled until fields  */
+            function validate() {
+                if (name.value != "" && mail.value != "" && password.value != "") {
+                    btn.disabled = false;
+                }
+                else {
+                    btn.disabled = true;
+                }
+            }
+            name.addEventListener("input", validate);
+            mail.addEventListener("input", validate);
+            password.addEventListener("input", validate);
+            /* PWD CHECKING */
+            let pwderror = document.getElementById("pwderror")
+            password.addEventListener("input", function () {
+                if (password.value.length < 6) {
+                    pwderror.style.display = "block";
+                }
+                else {
+                    pwderror.style.display = "none";
+                }
+            })
+            /* Email Checking */
+            let mailerror = document.getElementById("mailerror")
+            let emailpattern = /^[a-zA-Z0-9][a-zA-Z0-9._]*@gmail\.com$/;
+            mail.addEventListener("input", function () {
+                if (mail.value == "") {
+                    mailerror.style.display = "none";
+                }
+                else if (emailpattern.test(mail.value)) {
+                    mailerror.style.display = "none";
+                }
+                else {
+                    mailerror.style.display = "block";
+                }
+            })
+            /* Name checking */
+
+            let nameerror = document.getElementById("nameerror")
+            let nameregex = /^[A-Za-z\s]+$/;
+
+            /* name.addEventListener("input", function () {
+                if (!nameregex.test(name.value)) {
+                    nameerror.style.display = "block";
+                } else {
+                    nameerror.style.display = "none";
+                }
+            });
+ */            name.addEventListener("input", function () {
+                this.value = this.value.replace(/[^A-Za-z\s]/g, ''); 
+            });
+            /* Submit button function */
+            btn.addEventListener("click", function () {
+                alert("Form Submitted Successfully")
+            })
+        </script>
+
+    </form>
+</body>
+
+</html>
